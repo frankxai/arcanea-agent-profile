@@ -1,6 +1,6 @@
 name: arcanea-agent
-version: 0.2.0
-description: Arcanea creative intelligence profile for Hermes Agent Desktop — worlds, characters, books, research, Content Studio workflows.
+version: 0.3.0
+description: Arcanea local-first creative intelligence profile for Hermes — persistent projects, worlds, characters, contracts, provenance, and publishing handoffs.
 hermes_requires: '>=0.16.0'
 author: Frank Riemer / Arcanea
 license: MIT
@@ -19,6 +19,8 @@ distribution_owned:
   - mcp.json
   - cards.yaml
   - skills
+  - docs
+  - templates
   - README.md
   - distribution.yaml
 source: github.com/frankxai/arcanea-agent-profile

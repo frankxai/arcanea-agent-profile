@@ -1,52 +1,107 @@
-# Arcanea Content Studio workflow cards — invoked via arcanea-workflow-cards skill.
-version: 0.2.0
+# Arcanea Content Studio workflow cards — portable launch metadata; skills own behavior.
+version: 0.3.0
 
 cards:
+  - id: resume-project
+    title: Resume Project
+    description: Load portable project state and continue from the last verified artifact.
+    skill: arcanea-start
+    task_class: orchestrate
+    outputs: [project resume summary, recommended next action]
+    acceptance: Local project references and last provenance are loaded; blockers and the next verified action are reported.
+
+  - id: capture-to-contract
+    title: Capture to Contract
+    description: Turn chat, voice, or notes into a bounded executable task contract.
+    skill: arcanea-task-contract
+    task_class: orchestrate
+    outputs: [.arcanea/contracts/<contract-id>.md]
+    acceptance: Intent, scope, non-goals, acceptance, verification, and rollback are explicit.
+
+  - id: discover-capability
+    title: Discover Capability
+    description: Find and inspect the best local or public skill/agent for a user job.
+    skill: arcanea-registry-discovery
+    task_class: research.quick
+    outputs: [capability recommendation, verified install-or-run path]
+    acceptance: Recommendation names requirements, source/trust, invocation, and verification.
+
+  - id: runtime-handoff
+    title: Runtime Handoff
+    description: Route a task contract to Codex, Claude Code, OpenCode, Gemini, or current Hermes tools.
+    skill: arcanea-runtime-handoff
+    task_class: code.implement
+    outputs: [.arcanea/handoffs/<contract-id>.md]
+    acceptance: A self-contained bounded packet names route, files, tests, and required return evidence.
+
+  - id: publish-artifact
+    title: Publish Artifact
+    description: Package a verified artifact and hand it to the isolated Publishing House profile.
+    skill: arcanea-publish-artifact
+    profile: publishing-house
+    task_class: orchestrate
+    outputs: [artifacts/<artifact-slug>/publish-manifest.json, artifacts/<artifact-slug>/PUBLISH_HANDOFF.md]
+    acceptance: Packet is portable, provenance-backed, and external actions remain approval-gated.
+
   - id: canon-audit
     title: Canon Audit
-    description: Validate draft against CANON_LOCKED; produce diff report.
-    skill: arcanea-start
+    description: Validate a draft against active canon and produce a proposed diff report.
+    skill: arcanea-canon-audit
     task_class: world.canon
     models: [claude-opus-4-7, grok-4.3]
+    outputs: [artifacts/canon-audits/<timestamp>-report.md]
+    acceptance: Contradictions cite source canon; no canon file is silently overwritten.
 
   - id: mythology-echo
     title: Mythology Echo
-    description: Research real mythology and map echoes to your world graph.
+    description: Research real mythology and map echoes to the active world graph.
     skill: arcanea-new-research
     task_class: research.deep
     models: [grok-4.3, claude-opus-4-7]
+    outputs: [docs/research/synthesis/<date>_<slug>.md]
+    acceptance: Synthesis includes sources, echoes, project implications, and next actions.
 
   - id: character-portrait
     title: Character Portrait
-    description: Generate canon-consistent character art prompt + image gen handoff.
-    skill: arcanea-new-character
+    description: Generate a canon-consistent art prompt and image-generation handoff.
+    skill: arcanea-character-portrait
     task_class: media.image
     models: [grok-build]
+    outputs: [artifacts/portraits/<character-slug>/prompt.md]
+    acceptance: Prompt resolves to an active character and preserves declared canon constraints.
 
   - id: world-art
     title: World Art
-    description: Location or faction visual from prose description.
-    skill: arcanea-new-world
+    description: Create a location or faction visual brief from canonical prose.
+    skill: arcanea-world-art
     task_class: media.image
     models: [grok-build]
+    outputs: [artifacts/world-art/<entity-slug>/prompt.md]
+    acceptance: Brief cites the world entity and records generated output or blocker.
 
   - id: chapter-draft
     title: Chapter Draft
-    description: Outline to scene prose in established voice.
-    skill: arcanea-new-book
+    description: Turn one approved outline node into a scene in the established voice.
+    skill: arcanea-chapter-draft
     task_class: world.character
     models: [claude-opus-4-7, grok-4.3]
+    outputs: [chapters/<book-slug>/<outline-node>.md]
+    acceptance: Outline approval is recorded and draft passes active canon checks.
 
   - id: publish-pack
     title: Publish Pack
-    description: Hand off to Publishing House profile for production pipeline.
-    skill: arcanea-new-book
+    description: Prepare a book artifact for the Publishing House production pipeline.
+    skill: arcanea-publish-artifact
     profile: publishing-house
     task_class: orchestrate
+    outputs: [artifacts/<book-slug>/publish-manifest.json, artifacts/<book-slug>/PUBLISH_HANDOFF.md]
+    acceptance: Source, rights status, metadata, blockers, and next approval are explicit.
 
   - id: research-synthesis
     title: Research Synthesis
-    description: Parallel scouts → single synthesis doc with citations.
+    description: Run parallel scouts and produce one citation-backed synthesis.
     skill: arcanea-new-research
     task_class: research.deep
     models: [grok-4.3, claude-opus-4-7]
+    outputs: [docs/research/synthesis/<date>_<slug>.md]
+    acceptance: Claims are traceable to sources and implications link to project entities.

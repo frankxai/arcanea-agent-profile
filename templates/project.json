@@ -1,0 +1,22 @@
+{
+  "schemaVersion": "1.0",
+  "projectId": "",
+  "kind": "creative-project",
+  "name": "",
+  "status": "active",
+  "root": ".",
+  "createdAt": "",
+  "updatedAt": "",
+  "activeWorld": "world.manifest.json",
+  "entities": {
+    "worlds": [],
+    "characters": [],
+    "books": [],
+    "artifacts": []
+  },
+  "continuity": {
+    "canonical": "local-files",
+    "sisProjectId": null,
+    "lastProvenanceEvent": null
+  }
+}

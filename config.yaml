@@ -31,14 +31,7 @@ routing:
   world.character: claude-opus-4-7
   code.implement: grok-build
 
-mcp_servers:
-  arcanea_registry:
-    command: node
-    args:
-      - "${ARCANEA_REPO}/packages/arcanea-registry-mcp/dist/cli.js"
-    env:
-      SUPABASE_URL: "${SUPABASE_URL}"
-      SUPABASE_SERVICE_ROLE_KEY: "${SUPABASE_SERVICE_ROLE_KEY}"
-    timeout: 120
-    connect_timeout: 60
-    enabled: false
+# Arcanea Registry discovery is intentionally not wired in v0.3.
+# Public read-only discovery must not require an administrative credential.
+# Add a Registry MCP only after a least-privilege public adapter is available.
+mcp_servers: {}

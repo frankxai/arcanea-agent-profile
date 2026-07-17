@@ -1,7 +1,7 @@
 ---
 name: arcanea-new-world
 description: "Bootstrap a new creative world — manifest, geography, factions, magic, mythology echoes."
-version: 0.2.0
+version: 0.3.0
 author: Arcanea
 license: MIT
 metadata:
@@ -29,8 +29,17 @@ Use when the user chooses **New World** or wants to scaffold a creative universe
    ```
 4. Write `world.manifest.json` with: name, slug, premise, genre, createdAt, canonStatus (`draft`).
 5. Offer **Mythology Echo** research card — pull inspiration from real myth/lore and tag echoes.
-6. Register in SIS if available: `world.created` event with path + manifest hash.
-7. Suggest next: New Character, World Art card, or Canon Audit.
+6. Parse/read back the manifest and verify every created path/reference.
+7. After successful verification, append local provenance and optionally mirror `world.created` to SIS with path + manifest hash.
+8. Suggest next: New Character, World Art card, or Canon Audit.
+
+## Safe-write and verification contract
+
+1. Inspect the target root and active `.arcanea/project.json` before scaffolding.
+2. For substantial creation, write a task contract first.
+3. Never replace a non-empty manifest or worldbuilding file silently; resume, propose a versioned path, or ask.
+4. Write structured files, parse/read them back, and verify every relative reference resolves.
+5. Append SIS/provenance events only after local verification succeeds; local files remain canonical.
 
 ## world.manifest.json template
 

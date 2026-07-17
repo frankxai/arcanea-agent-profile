@@ -1,0 +1,22 @@
+{
+  "schemaVersion": "1.0",
+  "eventId": "",
+  "eventType": "artifact.created",
+  "timestamp": "",
+  "projectId": "",
+  "actor": {
+    "surface": "hermes",
+    "profile": "arcanea-agent"
+  },
+  "intent": "",
+  "inputs": [],
+  "outputs": [],
+  "sources": [],
+  "models": [],
+  "tools": [],
+  "verification": {
+    "status": "pending",
+    "checks": [],
+    "evidence": []
+  }
+}
